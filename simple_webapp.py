@@ -31,26 +31,21 @@ def filter_by_categories(df, selected_categories):
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 
-EXCEL_FILE_PATH = '/home/ubuntu/attachments/7f1016ca-b19b-4e62-8222-b91fbf9915cc/Original_Bench+capacity+Jun+24.xlsx'
 processor = None
 current_data = None
 
 def initialize_data():
     global processor, current_data
     try:
-        processor = BenchAnalyticsProcessor(EXCEL_FILE_PATH)
-        if processor.load_data():
-            current_data = processor.df
-            stats = processor.get_basic_stats()
-            print(f"✅ Real data loaded successfully: {stats['total_employees']} employees")
-            print(f"   - Bench employees: {stats['bench_count']} ({stats['bench_percentage']}%)")
-            print(f"   - Allocated employees: {stats['allocated_count']}")
-            return True
-        else:
-            print("❌ Failed to load Excel data")
-            return False
+        processor = BenchAnalyticsProcessor()
+        current_data = processor.generate_sample_data(500)
+        stats = processor.get_basic_stats()
+        print(f"✅ Sample data generated successfully: {stats['total_employees']} employees")
+        print(f"   - Bench employees: {stats['bench_count']} ({stats['bench_percentage']}%)")
+        print(f"   - Allocated employees: {stats['allocated_count']}")
+        return True
     except Exception as e:
-        print(f"❌ Error loading Excel data: {e}")
+        print(f"❌ Error generating sample data: {e}")
         return False
 
 initialize_data()
@@ -669,4 +664,4 @@ def drill_down():
         return jsonify({'error': f'Drill-down failed: {str(e)}'}), 500
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8050, debug=True)
+    app.run(host='0.0.0.0', port=8051, debug=True)

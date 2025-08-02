@@ -265,32 +265,27 @@
 </head>
 <body>
     <div class="container-fluid">
-        <!-- Header -->
+        <!-- Header with Upload Section -->
         <div class="row bg-primary text-white py-3 mb-4">
-            <div class="col">
-                <h1 class="mb-0">🎯 Bench Analytics Dashboard</h1>
-                <p class="mb-0">Comprehensive workforce analytics for 152-column bench capacity data</p>
+            <div class="col-md-8 d-flex align-items-center">
+                <div>
+                    <h1 class="mb-0">🎯 Bench Analytics Dashboard</h1>
+                    <p class="mb-0">Comprehensive workforce analytics for 152-column bench capacity data</p>
+                </div>
             </div>
-        </div>
-
-        <!-- File Upload Section -->
-        <div class="row mb-4">
-            <div class="col-md-6">
-                <div class="upload-area-compact">
-                    <h5>📁 Upload Excel File</h5>
-                    <div class="d-flex gap-2 align-items-center">
-                        <input type="file" id="fileInput" accept=".xlsx" class="form-control" style="flex: 1;" aria-label="Upload Excel file">
-                        <button onclick="uploadFile()" class="btn btn-primary btn-sm" style="white-space: nowrap;" aria-label="Upload and analyze Excel file">Upload & Analyze</button>
+            <div class="col-md-4 d-flex align-items-center">
+                <div class="w-100">
+                    <div class="upload-area-compact bg-white text-dark">
+                        <h6 class="mb-2">📁 Upload Excel File</h6>
+                        <div class="d-flex gap-2 align-items-center">
+                            <input type="file" id="fileInput" accept=".xlsx" class="form-control form-control-sm" style="flex: 1;" aria-label="Upload Excel file">
+                            <button onclick="uploadFile()" class="btn btn-primary btn-sm" style="white-space: nowrap;" aria-label="Upload and analyze Excel file">Upload</button>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="upload-area-compact">
-                    <h5>📊 Load Real Excel Data</h5>
-                    <button onclick="generateSample()" class="btn btn-success btn-sm">Load Real Excel Data</button>
-                </div>
-            </div>
         </div>
+
 
         <!-- Category Filter Section -->
         <div id="categoryFilterSection" class="row mb-4" style="display: none;">
